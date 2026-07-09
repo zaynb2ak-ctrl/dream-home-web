@@ -1,9 +1,10 @@
+import logo from "../../assets/images/logo/logo2.png";
 function Navbar() {
   return (
     <nav className="absolute top-0 left-0 w-full z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-12 py-6">
         {/* Logo - Text Only */}
-        <div className="flex flex-col items-center leading-none">
+        {/* <div className="flex flex-col items-center leading-none">
           <span className="text-2xl">⛰️</span>
           <span className="font-bold text-sm tracking-wide text-[#2B2725]">
             GOLDHOUSE
@@ -11,8 +12,21 @@ function Navbar() {
           <span className="text-[9px] tracking-widest text-[#8a8580]">
             REAL ESTATE
           </span>
-        </div>
-
+        </div> */}
+{/* <div className="flex items-center">
+  <img
+    src={logo}
+    alt="GoldHouse Logo"
+    className="w-[60px] h-auto object-contain"
+  />
+</div> */}
+<div className="flex items-center">
+  <img
+    src={logo}
+    alt="GoldHouse Logo"
+    className="w-[90px] lg:w-[95px] h-auto object-contain"
+  />
+</div>
         {/* Menu */}
         <ul className="hidden lg:flex items-center gap-8 text-[15px] font-medium text-[#2B2725]">
           <li className="cursor-pointer hover:text-[#B07A69] transition">
