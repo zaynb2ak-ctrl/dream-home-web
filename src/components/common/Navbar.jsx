@@ -54,16 +54,7 @@ function Navbar() {
             Pricing
           </li>
 
-          <li className="text-[#B07A69]">•</li>
-
-          <li>
-            <Link
-              to="/properties"
-              className="hover:text-[#B07A69] transition"
-            >
-              Properties
-            </Link>
-          </li>
+         
 
         </ul>
 
@@ -103,13 +94,13 @@ function Navbar() {
                 About Us
               </button>
 
-              <Link
+              {/* <Link
                 to="/properties"
                 onClick={() => setShowMenu(false)}
                 className="block w-full text-left px-6 py-4 hover:bg-[#FBF5EF] transition"
               >
                 Properties
-              </Link>
+              </Link> */}
 
               <button
                 onClick={() => setShowMenu(false)}

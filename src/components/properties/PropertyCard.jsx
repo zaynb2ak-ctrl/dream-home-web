@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import {
   FaBed,
   FaBath,
@@ -6,7 +8,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 
-const PropertyCard = ({ property, onViewDetails }) => {
+const PropertyCard = ({ property }) => {
   return (
     <div className="bg-white rounded-3xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden w-full max-w-[350px] h-[500px] flex flex-col border border-gray-100">
 
@@ -19,12 +21,11 @@ const PropertyCard = ({ property, onViewDetails }) => {
         />
 
         {/* Arrow Button */}
-        <div
-          onClick={() => onViewDetails(property)}
-          className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center cursor-pointer hover:bg-[#C9A84C] hover:text-white transition"
-        >
-          <FaArrowRight />
-        </div>
+        <Link to={`/property/${property.id}`}>
+          <div className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center cursor-pointer hover:bg-[#C9A84C] hover:text-white transition">
+            <FaArrowRight />
+          </div>
+        </Link>
       </div>
 
       {/* Content */}
@@ -32,7 +33,7 @@ const PropertyCard = ({ property, onViewDetails }) => {
 
         {/* Price */}
         <h2 className="text-[30px] font-bold text-[#C9A84C]">
-          PKR {property.price}
+          PKR {Number(property.price).toLocaleString()}
         </h2>
 
         {/* Title */}
@@ -51,33 +52,39 @@ const PropertyCard = ({ property, onViewDetails }) => {
 
           <div className="bg-gray-100 rounded-xl py-3 flex flex-col items-center">
             <FaBed className="text-[#C9A84C] text-lg" />
-            <span className="text-sm mt-1">{property.bedrooms}</span>
+            <span className="text-sm mt-1">
+              {property.bedrooms}
+            </span>
           </div>
 
           <div className="bg-gray-100 rounded-xl py-3 flex flex-col items-center">
             <FaBath className="text-[#C9A84C] text-lg" />
-            <span className="text-sm mt-1">{property.bathrooms}</span>
+            <span className="text-sm mt-1">
+              {property.bathrooms}
+            </span>
           </div>
 
           <div className="bg-gray-100 rounded-xl py-3 flex flex-col items-center">
             <FaRulerCombined className="text-[#C9A84C] text-lg" />
-            <span className="text-sm mt-1">{property.area}</span>
+            <span className="text-sm mt-1">
+              {property.area} Sq Ft
+            </span>
           </div>
 
         </div>
 
         {/* View Details Button */}
         <div className="mt-auto pt-6">
-          <button
-            onClick={() => onViewDetails(property)}
-            className="w-full bg-[#C9A84C] hover:bg-[#b69138] text-white py-3 rounded-xl flex justify-center items-center gap-2 font-semibold transition-all duration-300"
-          >
-            View Details
-            <FaArrowRight />
-          </button>
+          <Link to={`/property/${property.id}`}>
+            <button className="w-full bg-[#C9A84C] hover:bg-[#b69138] text-white py-3 rounded-xl flex justify-center items-center gap-2 font-semibold transition-all duration-300">
+              View Details
+              <FaArrowRight />
+            </button>
+          </Link>
         </div>
 
       </div>
+
     </div>
   );
 };

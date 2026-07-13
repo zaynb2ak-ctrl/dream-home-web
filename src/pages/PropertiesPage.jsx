@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
@@ -6,9 +7,6 @@ import PropertyGrid from "../components/properties/PropertyGrid";
 import PropertySearch from "../components/properties/PropertySearch";
 import PropertyFilter from "../components/properties/PropertyFilter";
 import PropertySort from "../components/properties/PropertySort";
-// import PropertyDetails from "../components/properties/PropertyDetails";
-import PropertyDetails from "./PropertyDetails";
-
 
 import property1 from "../assets/images/properties/property1.png";
 import property2 from "../assets/images/properties/property2.png";
@@ -21,6 +19,7 @@ const properties = [
     id: 1,
     image: property1,
     title: "Luxury Villa",
+    type: "Villa",
     price: "3 Crore",
     location: "Lahore",
     bedrooms: 4,
@@ -31,6 +30,7 @@ const properties = [
     id: 2,
     image: property2,
     title: "Modern House",
+    type: "House",
     price: "2.5 Crore",
     location: "Islamabad",
     bedrooms: 3,
@@ -41,6 +41,7 @@ const properties = [
     id: 3,
     image: property3,
     title: "Family Home",
+    type: "House",
     price: "4 Crore",
     location: "Karachi",
     bedrooms: 5,
@@ -51,6 +52,7 @@ const properties = [
     id: 4,
     image: property4,
     title: "Luxury Apartment",
+    type: "Apartment",
     price: "1.8 Crore",
     location: "Lahore",
     bedrooms: 2,
@@ -61,6 +63,7 @@ const properties = [
     id: 5,
     image: property5,
     title: "Classic House",
+    type: "House",
     price: "2.2 Crore",
     location: "Multan",
     bedrooms: 3,
@@ -70,9 +73,13 @@ const properties = [
 ];
 
 const PropertiesPage = () => {
-  const [showFilter, setShowFilter] = useState(false);
+  const [searchParams] = useSearchParams();
 
-  const [selectedProperty, setSelectedProperty] = useState(null);
+  const city = searchParams.get("city") || "";
+  const type = searchParams.get("type") || "";
+  const homeBedroom = searchParams.get("bedroom") || "";
+
+  const [showFilter, setShowFilter] = useState(false);
 
   const [category, setCategory] = useState("All Categories");
   const [price, setPrice] = useState("Any Price");
@@ -83,77 +90,90 @@ const PropertiesPage = () => {
   };
 
   const filteredProperties = properties.filter((property) => {
-    const categoryMatch =
-      category === "All Categories" ||
-      property.title.toLowerCase().includes(category.toLowerCase());
+  // Hero Section Search
+  const cityMatch =
+    city === "" || property.location === city;
 
-    const bedroomMatch =
-      bedrooms === "Any" ||
-      property.bedrooms >= Number(bedrooms);
+  const typeMatch =
+    type === "" || property.type === type;
 
-    const propertyPrice = parseFloat(property.price);
+  const homeBedroomMatch =
+    homeBedroom === "" ||
+    property.bedrooms >= Number(homeBedroom);
 
-    let priceMatch = true;
+  // Properties Page Filters
+  const categoryMatch =
+    category === "All Categories" ||
+    property.title.toLowerCase().includes(category.toLowerCase()) ||
+    property.type.toLowerCase().includes(category.toLowerCase());
 
-    switch (price) {
-      case "Under 1 Crore":
-        priceMatch = propertyPrice < 1;
-        break;
+  const bedroomMatch =
+    bedrooms === "Any" ||
+    property.bedrooms >= Number(bedrooms);
 
-      case "1 - 3 Crore":
-        priceMatch = propertyPrice >= 1 && propertyPrice <= 3;
-        break;
+  const propertyPrice = parseFloat(property.price);
 
-      case "3 - 5 Crore":
-        priceMatch = propertyPrice > 3 && propertyPrice <= 5;
-        break;
+  let priceMatch = true;
 
-      case "Above 5 Crore":
-        priceMatch = propertyPrice > 5;
-        break;
+  switch (price) {
+    case "Under 1 Crore":
+      priceMatch = propertyPrice < 1;
+      break;
 
-      default:
-        priceMatch = true;
-    }
+    case "1 - 3 Crore":
+      priceMatch = propertyPrice >= 1 && propertyPrice <= 3;
+      break;
 
-    return categoryMatch && bedroomMatch && priceMatch;
-  });
+    case "3 - 5 Crore":
+      priceMatch = propertyPrice > 3 && propertyPrice <= 5;
+      break;
+
+    case "Above 5 Crore":
+      priceMatch = propertyPrice > 5;
+      break;
+
+    default:
+      priceMatch = true;
+  }
 
   return (
-    <>
-      <Navbar />
-
-      <main className="bg-[#FBF5EF] min-h-screen pt-28">
-
-        <PropertySearch toggleFilter={toggleFilter} />
-
-        {showFilter && (
-          <PropertyFilter
-            category={category}
-            setCategory={setCategory}
-            price={price}
-            setPrice={setPrice}
-            bedrooms={bedrooms}
-            setBedrooms={setBedrooms}
-          />
-        )}
-
-        <PropertySort />
-
-        <PropertyGrid
-          properties={filteredProperties}
-          onViewDetails={setSelectedProperty}
-        />
-
-        {selectedProperty && (
-          <PropertyDetails property={selectedProperty} />
-        )}
-
-      </main>
-
-      <Footer />
-    </>
+    cityMatch &&
+    typeMatch &&
+    homeBedroomMatch &&
+    categoryMatch &&
+    bedroomMatch &&
+    priceMatch
   );
+});
+
+return (
+  <>
+    <Navbar />
+
+    <main className="bg-[#FBF5EF] min-h-screen pt-28">
+      <PropertySearch toggleFilter={toggleFilter} />
+
+      {showFilter && (
+        <PropertyFilter
+          category={category}
+          setCategory={setCategory}
+          price={price}
+          setPrice={setPrice}
+          bedrooms={bedrooms}
+          setBedrooms={setBedrooms}
+        />
+      )}
+
+      <PropertySort />
+
+      <PropertyGrid
+        properties={filteredProperties}
+      />
+    </main>
+
+    <Footer />
+  </>
+);
 };
 
 export default PropertiesPage;

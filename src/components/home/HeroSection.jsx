@@ -1,8 +1,14 @@
+import { useState } from "react";
 import heroHouse from "../../assets/images/hero/hero-house.png";
 import { useNavigate } from "react-router-dom";
 
 function HeroSection() {
   const navigate = useNavigate();
+
+  const [city, setCity] = useState("");
+  const [type, setType] = useState("");
+  const [bedroom, setBedroom] = useState("");
+
   return (
     <section className="relative h-screen overflow-hidden bg-[#FBF5EF]">
       {/* Background Image */}
@@ -134,33 +140,50 @@ function HeroSection() {
 
         <div className="flex items-center gap-3">
           {/* City */}
-          <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
-            <option>📍 City</option>
-            <option>Lahore</option>
-            <option>Karachi</option>
-            <option>Islamabad</option>
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none"
+          >
+            <option value="">City</option>
+            <option value="Lahore">Lahore</option>
+            <option value="Karachi">Karachi</option>
+            <option value="Islamabad">Islamabad</option>
           </select>
 
           {/* Properties */}
-          <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
-            <option>🏠 Properties</option>
-            <option>House</option>
-            <option>Apartment</option>
-            <option>Villa</option>
+          <select
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none"
+          >
+            <option value="">Property</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
           </select>
 
           {/* Bedroom */}
-          <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
-            <option>🛏 Bedroom</option>
-            <option>1 Bedroom</option>
-            <option>2 Bedroom</option>
-            <option>3 Bedroom</option>
-            <option>4 Bedroom</option>
-          </select>
+          <select
+  value={bedroom}
+  onChange={(e) => setBedroom(e.target.value)}
+  className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none"
+>
+  <option value="">Bedroom</option>
+  <option value="1">1 Bedroom</option>
+  <option value="2">2 Bedroom</option>
+  <option value="3">3 Bedroom</option>
+  <option value="4">4 Bedroom</option>
+  <option value="4">5 Bedroom</option>
+</select>
 
           {/* Search */}
          <button
-  onClick={() => navigate("/properties")}
+  onClick={() =>
+    navigate(
+      `/properties?city=${city}&type=${type}&bedroom=${bedroom}`
+    )
+  }
   className="w-[42px] h-[42px] rounded-full bg-[#B57C66] text-white flex items-center justify-center hover:bg-[#A56D59] transition"
 >
   ⌕
