@@ -84,6 +84,7 @@ const PropertiesPage = () => {
   const [category, setCategory] = useState("All Categories");
   const [price, setPrice] = useState("Any Price");
   const [bedrooms, setBedrooms] = useState("Any");
+  const [sortBy, setSortBy] = useState("newest");
 
   const toggleFilter = () => {
     setShowFilter(!showFilter);
@@ -145,6 +146,30 @@ const PropertiesPage = () => {
     priceMatch
   );
 });
+const sortedProperties = [...filteredProperties];
+
+switch (sortBy) {
+  case "low":
+    sortedProperties.sort(
+      (a, b) => parseFloat(a.price) - parseFloat(b.price)
+    );
+    break;
+
+  case "high":
+    sortedProperties.sort(
+      (a, b) => parseFloat(b.price) - parseFloat(a.price)
+    );
+    break;
+
+  case "bedrooms":
+    sortedProperties.sort(
+      (a, b) => b.bedrooms - a.bedrooms
+    );
+    break;
+
+  default:
+    break;
+}
 
 return (
   <>
@@ -164,11 +189,15 @@ return (
         />
       )}
 
-      <PropertySort />
+    <PropertySort
+  sortBy={sortBy}
+  setSortBy={setSortBy}
+  totalProperties={sortedProperties.length}
+/>
 
-      <PropertyGrid
-        properties={filteredProperties}
-      />
+     <PropertyGrid
+  properties={sortedProperties}
+/>
     </main>
 
     <Footer />

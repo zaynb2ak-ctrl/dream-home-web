@@ -1,6 +1,7 @@
 import { useState } from "react";
 import heroHouse from "../../assets/images/hero/hero-house.png";
 import { useNavigate } from "react-router-dom";
+import Button from "../common/Button";
 
 function HeroSection() {
   const navigate = useNavigate();
@@ -124,12 +125,12 @@ function HeroSection() {
             with Modern Design
           </span>
 
-          <button
-            onClick={() => navigate("/properties")}
-            className="bg-[#1F1D1B] text-white rounded-full px-9 py-3 font-medium"
-          >
-            Search Now
-          </button>
+          <Button
+  onClick={() => navigate("/properties")}
+  className="bg-[#1F1D1B] hover:bg-black px-9 py-3 rounded-full"
+>
+  Search Now
+</Button>
         </div>
       </div>
       {/* ================= Find Properties ================= */}
@@ -174,20 +175,20 @@ function HeroSection() {
   <option value="2">2 Bedroom</option>
   <option value="3">3 Bedroom</option>
   <option value="4">4 Bedroom</option>
-  <option value="4">5 Bedroom</option>
+  <option value="5">5 Bedroom</option>
 </select>
 
           {/* Search */}
-         <button
+       <Button
   onClick={() =>
     navigate(
       `/properties?city=${city}&type=${type}&bedroom=${bedroom}`
     )
   }
-  className="w-[42px] h-[42px] rounded-full bg-[#B57C66] text-white flex items-center justify-center hover:bg-[#A56D59] transition"
+  className="w-[42px] h-[42px] rounded-full bg-[#B57C66] hover:bg-[#A56D59] p-0 flex items-center justify-center"
 >
   ⌕
-</button>
+</Button>
         </div>
       </div>
     </section>

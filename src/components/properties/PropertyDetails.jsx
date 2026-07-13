@@ -1,3 +1,5 @@
+import Button from "../common/Button";
+
 import {
   FaBed,
   FaBath,
@@ -75,14 +77,14 @@ const PropertyDetails = ({ property }) => {
             </div>
 
             <div className="flex gap-5 mt-10">
-              <button className="bg-[#C9A84C] hover:bg-[#B69138] text-white px-8 py-4 rounded-full font-semibold transition">
-                Contact Agent
-              </button>
+  <Button className="px-8 py-4">
+    Contact Agent
+  </Button>
 
-              <button className="border border-[#C9A84C] text-[#C9A84C] hover:bg-[#C9A84C] hover:text-white px-8 py-4 rounded-full font-semibold transition">
-                Book Visit
-              </button>
-            </div>
+  <Button className="px-8 py-4 bg-transparent border border-[#C9A84C] text-[#C9A84C] hover:bg-[#C9A84C] hover:text-white">
+    Book Visit
+  </Button>
+</div>
           </div>
 
         </div>

@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import {
   FaSearch,
   FaMapMarkerAlt,
@@ -51,9 +52,9 @@ const PropertySearch = ({ toggleFilter }) => {
             </div>
 
             {/* Search Button */}
-            <button className="px-8 py-3 rounded-full bg-[#C9A84C] text-white font-semibold hover:bg-[#B69138] transition-all duration-300">
-              Search
-            </button>
+            <Button className="px-8 py-3 rounded-full">
+  Search
+</Button>
 
           </div>
 

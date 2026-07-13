@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Button from "../common/Button";
 
 import {
   FaBed,
@@ -75,12 +76,12 @@ const PropertyCard = ({ property }) => {
 
         {/* View Details Button */}
         <div className="mt-auto pt-6">
-          <Link to={`/property/${property.id}`}>
-            <button className="w-full bg-[#C9A84C] hover:bg-[#b69138] text-white py-3 rounded-xl flex justify-center items-center gap-2 font-semibold transition-all duration-300">
-              View Details
-              <FaArrowRight />
-            </button>
-          </Link>
+        <Link to={`/property/${property.id}`}>
+  <Button className="w-full py-3 rounded-xl flex justify-center items-center gap-2">
+    View Details
+    <FaArrowRight />
+  </Button>
+</Link>
         </div>
 
       </div>

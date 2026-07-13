@@ -6,6 +6,7 @@ import HeroSection from "./components/home/HeroSection";
 import ServicesPreview from "./components/home/ServicesPreview";
 import PropertiesPreview from "./components/home/PropertiesPreview";
 import Footer from "./components/common/Footer";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 import PropertiesPage from "./pages/PropertiesPage";
 import PropertyDetailPage from "./pages/PropertyDetailPage";

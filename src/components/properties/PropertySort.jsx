@@ -1,7 +1,6 @@
-const PropertySort = () => {
+const PropertySort = ({ sortBy, setSortBy, totalProperties }) => {
   return (
     <section className="max-w-7xl mx-auto px-6 py-10">
-
       <div className="flex flex-col md:flex-row items-center justify-between">
 
         {/* Left */}
@@ -12,7 +11,10 @@ const PropertySort = () => {
 
           <p className="text-gray-500 mt-2 text-lg">
             Showing
-            <span className="text-[#C9A84C] font-semibold"> 5 </span>
+            <span className="text-[#C9A84C] font-semibold">
+              {" "}
+              {totalProperties}{" "}
+            </span>
             Properties
           </p>
         </div>
@@ -24,19 +26,20 @@ const PropertySort = () => {
             Sort By
           </span>
 
-          <select className="w-40 bg-white border border-gray-200 rounded-full px-5 py-3 shadow-md outline-none hover:shadow-lg transition duration-300 cursor-pointer">
-
-            <option>Newest</option>
-            <option>Price: Low to High</option>
-            <option>Price: High to Low</option>
-            <option>Bedrooms</option>
-
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="w-52 bg-white border border-gray-200 rounded-full px-5 py-3 shadow-md outline-none hover:shadow-lg transition duration-300 cursor-pointer"
+          >
+            <option value="newest">Newest</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="bedrooms">Bedrooms</option>
           </select>
 
         </div>
 
       </div>
-
     </section>
   );
 };
