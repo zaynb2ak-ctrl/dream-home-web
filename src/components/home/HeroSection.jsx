@@ -1,6 +1,8 @@
 import heroHouse from "../../assets/images/hero/hero-house.png";
+import { useNavigate } from "react-router-dom";
 
 function HeroSection() {
+  const navigate = useNavigate();
   return (
     <section className="relative h-screen overflow-hidden bg-[#FBF5EF]">
       {/* Background Image */}
@@ -116,53 +118,55 @@ function HeroSection() {
             with Modern Design
           </span>
 
-          <button className="bg-[#1F1D1B] text-white rounded-full px-9 py-3 font-medium">
+          <button
+            onClick={() => navigate("/properties")}
+            className="bg-[#1F1D1B] text-white rounded-full px-9 py-3 font-medium"
+          >
             Search Now
           </button>
         </div>
       </div>
-{/* ================= Find Properties ================= */}
-<div className="absolute left-1/2 -translate-x-1/2 bottom-[30px] z-30 w-[620px] rounded-[24px] bg-[#F8EFE6] shadow-[0_20px_40px_rgba(0,0,0,0.12)] px-8 py-6">
+      {/* ================= Find Properties ================= */}
+      <div className="absolute left-1/2 -translate-x-1/2 bottom-[30px] z-30 w-[620px] rounded-[24px] bg-[#F8EFE6] shadow-[0_20px_40px_rgba(0,0,0,0.12)] px-8 py-6">
+        <h2 className="text-center text-[22px] font-bold text-[#2B2724] mb-5">
+          Find Properties
+        </h2>
 
-  <h2 className="text-center text-[22px] font-bold text-[#2B2724] mb-5">
-    Find Properties
-  </h2>
+        <div className="flex items-center gap-3">
+          {/* City */}
+          <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
+            <option>📍 City</option>
+            <option>Lahore</option>
+            <option>Karachi</option>
+            <option>Islamabad</option>
+          </select>
 
-  <div className="flex items-center gap-3">
+          {/* Properties */}
+          <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
+            <option>🏠 Properties</option>
+            <option>House</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+          </select>
 
-    {/* City */}
-    <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
-      <option>📍 City</option>
-      <option>Lahore</option>
-      <option>Karachi</option>
-      <option>Islamabad</option>
-    </select>
+          {/* Bedroom */}
+          <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
+            <option>🛏 Bedroom</option>
+            <option>1 Bedroom</option>
+            <option>2 Bedroom</option>
+            <option>3 Bedroom</option>
+            <option>4 Bedroom</option>
+          </select>
 
-    {/* Properties */}
-    <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
-      <option>🏠 Properties</option>
-      <option>House</option>
-      <option>Apartment</option>
-      <option>Villa</option>
-    </select>
-
-    {/* Bedroom */}
-    <select className="flex-1 h-[42px] rounded-full bg-[#E8DDD2] px-4 text-[13px] text-[#8A817A] outline-none border-none">
-      <option>🛏 Bedroom</option>
-      <option>1 Bedroom</option>
-      <option>2 Bedroom</option>
-      <option>3 Bedroom</option>
-      <option>4 Bedroom</option>
-    </select>
-
-    {/* Search */}
-    <button className="w-[42px] h-[42px] rounded-full bg-[#B57C66] text-white flex items-center justify-center hover:bg-[#A56D59] transition">
-      ⌕
-    </button>
-
-  </div>
-
-</div>
+          {/* Search */}
+         <button
+  onClick={() => navigate("/properties")}
+  className="w-[42px] h-[42px] rounded-full bg-[#B57C66] text-white flex items-center justify-center hover:bg-[#A56D59] transition"
+>
+  ⌕
+</button>
+        </div>
+      </div>
     </section>
   );
 }

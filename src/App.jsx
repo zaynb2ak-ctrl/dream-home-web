@@ -1,3 +1,5 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/common/Navbar";
 import AboutPreview from "./components/home/AboutPreview";
 import HeroSection from "./components/home/HeroSection";
@@ -5,7 +7,9 @@ import ServicesPreview from "./components/home/ServicesPreview";
 import PropertiesPreview from "./components/home/PropertiesPreview";
 import Footer from "./components/common/Footer";
 
-function App() {
+import PropertiesPage from "./pages/PropertiesPage";
+
+function HomePage() {
   return (
     <>
       <Navbar />
@@ -15,6 +19,17 @@ function App() {
       <PropertiesPreview />
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/properties" element={<PropertiesPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
